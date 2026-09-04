@@ -34,6 +34,7 @@ class CommandInterface:
 #============================================================================
     def cmd_heapgo(self, args: str) -> bool:
         return not_yet()
+    #comment
     def cmd_show(self, args: str) -> bool:
         return not_yet()
     def cmd_toplay(self, args: str) -> bool:
