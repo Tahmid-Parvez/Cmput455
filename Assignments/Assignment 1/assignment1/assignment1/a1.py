@@ -14,6 +14,7 @@ def print_error(error: str) -> None:
 
 CommandMap = Dict[str, Callable[[str], bool]]
 
+
 class CommandInterface:
     def __init__(self) -> None:
         # you can add your own initialisation here
@@ -29,14 +30,37 @@ class CommandInterface:
             "winner": self.cmd_winner,
             }
 
+        self.komi: float
+        self.game: list
+
 #============================================================================
 # You need to implement the following methods.
 #============================================================================
+
+    #Takes in a string and identifies key information
     def cmd_heapgo(self, args: str) -> bool:
-        return not_yet()
-    #comment
+        parts = args.strip().split(maxsplit = 1)
+
+        if len(parts) != 2:
+            return False
+
+        komi_string, game_string = parts
+
+        self.komi = float(komi_string)
+
+        game = eval(game_string)
+
+        for heap in game:
+            self.game.append(list(heap))
+        
     def cmd_show(self, args: str) -> bool:
-        return not_yet()
+
+        if self.game != None:
+            print(f"k {self.komi} {self.game}")
+            return True
+        else:
+            return False
+
     def cmd_toplay(self, args: str) -> bool:
         return not_yet()
     def cmd_play(self, args: str) -> bool:
