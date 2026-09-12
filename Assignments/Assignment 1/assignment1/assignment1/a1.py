@@ -32,6 +32,7 @@ class CommandInterface:
 
         self.komi: float
         self.game: list
+        self.current_player: str
 
 #============================================================================
 # You need to implement the following methods.
@@ -50,19 +51,39 @@ class CommandInterface:
 
         game = eval(game_string)
 
+        if type(game) != list:
+            print("=-1")
+            return False
+
         for heap in game:
             self.game.append(list(heap))
+
+        print("= 1")
+
+        if self.komi > 0:
+            self.current_player = "b"
+        else:
+            self.current_player = "w"
+
+        return True
         
     def cmd_show(self, args: str) -> bool:
 
         if self.game != None:
             print(f"k {self.komi} {self.game}")
+            print("\n=1")
             return True
         else:
             return False
 
     def cmd_toplay(self, args: str) -> bool:
-        return not_yet()
+
+        if args == "b" or args == "w":
+            self.current_player = args
+            print("= 1")
+        else:
+            print("= -1")
+
     def cmd_play(self, args: str) -> bool:
         return not_yet()
     def cmd_legal(self, args: str) -> bool:
