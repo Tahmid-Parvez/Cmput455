@@ -30,9 +30,9 @@ class CommandInterface:
             "winner": self.cmd_winner,
             }
 
-        self.komi: float
-        self.game: list
-        self.current_player: str
+        self.komi = 0.0
+        self.game = []
+        self.current_player = ""
 
 #============================================================================
 # You need to implement the following methods.
@@ -52,13 +52,10 @@ class CommandInterface:
         game = eval(game_string)
 
         if type(game) != list:
-            print("=-1")
             return False
 
         for heap in game:
             self.game.append(list(heap))
-
-        print("= 1")
 
         if self.komi > 0:
             self.current_player = "b"
@@ -71,7 +68,6 @@ class CommandInterface:
 
         if self.game != None:
             print(f"k {self.komi} {self.game}")
-            print("\n=1")
             return True
         else:
             return False
@@ -80,9 +76,9 @@ class CommandInterface:
 
         if args == "b" or args == "w":
             self.current_player = args
-            print("= 1")
+            return True
         else:
-            print("= -1")
+            return False
 
     def cmd_play(self, args: str) -> bool:
         return not_yet()
@@ -139,7 +135,7 @@ class CommandInterface:
             if not line or line.startswith("#"):
                 continue
             parts = line.split(maxsplit=1)
-            cmd_name = parts[0]
+            cmd_name = parts[0] #alsdjf;aslidfj
             if cmd_name == "exit":
                 process_commands = False
                 continue
