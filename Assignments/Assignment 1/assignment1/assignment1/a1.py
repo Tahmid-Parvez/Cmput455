@@ -33,6 +33,8 @@ class CommandInterface:
         self.komi = 0.0
         self.game = []
         self.current_player = ""
+        self.black_score = 0.0
+        self.white_score = 0.0
 
 #============================================================================
 # You need to implement the following methods.
@@ -48,6 +50,7 @@ class CommandInterface:
         komi_string, game_string = parts
 
         self.komi = float(komi_string)
+        self.white_score = self.komi
 
         game = eval(game_string)
 
@@ -83,7 +86,14 @@ class CommandInterface:
     def cmd_play(self, args: str) -> bool:
         return not_yet()
     def cmd_legal(self, args: str) -> bool:
-        return not_yet()
+        heap = int(args)
+
+        if len(self.game[heap]) > 0:
+            print("yes")
+            return True
+        else:
+            return False
+
     def cmd_genmove(self, args: str) -> bool:
         return not_yet()
     def cmd_score(self, args: str) -> bool:
