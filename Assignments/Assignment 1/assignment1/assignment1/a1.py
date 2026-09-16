@@ -4,6 +4,7 @@
 
 from sys import stderr
 from typing import List, Dict, Callable
+import random
 
 def not_yet() -> bool:
     raise NotImplementedError("Command not implemented.")
@@ -84,7 +85,18 @@ class CommandInterface:
             return False
 
     def cmd_play(self, args: str) -> bool:
-        return not_yet()
+        heap = int(args)
+        if heap >= 0 & heap <= len(self.game):
+
+            if len(self.game[heap]) > 0:
+                del(self.game[heap])
+                #TODO remove the rest of the heap
+                return True
+            else:
+                return False
+
+        else:
+            return False
     def cmd_legal(self, args: str) -> bool:
         heap = int(args)
         if heap >= 0 & heap <= len(self.game):
@@ -99,7 +111,18 @@ class CommandInterface:
             return False
 
     def cmd_genmove(self, args: str) -> bool:
-        return not_yet()
+
+        valid_heap = False
+        while not valid_heap:
+            valid_heap = random(0, len(self.game))
+            if len(self.game[valid_heap]) > 0:
+                        valid_heap = True
+                        del(self.game[valid_heap])
+                        #TODO remove the rest of the heap
+                        return True
+            else:
+                pass
+
     def cmd_score(self, args: str) -> bool:
 
         print(f"b {self.black_score} w {self.white_score} ")
