@@ -88,13 +88,23 @@ class CommandInterface:
         heap = int(args)
         if heap >= 0 & heap <= len(self.game):
 
-            if len(self.game[heap]) > 0:
-                del(self.game[heap])
-                #TODO remove the rest of the heap
-                return True
-            else:
-                return False
+            player = self.cmd_toplay
+            while len(self.game[heap]) > 0:
+                top_of_heap = len(self.game[heap]) - 1
+                if self.game[heap][top_of_heap][0] == player:
+                    score+= self.game[heap][top_of_heap][1]
+                    del(self.game[heap][top_of_heap])
+                else:
+                    score+= self.game[heap][top_of_heap][1]
+                    del(self.game[heap][top_of_heap])
+                    break
 
+            if player == "b":
+                self.black_score += score
+            else:
+                self.white_score += score
+
+            return True
         else:
             return False
     def cmd_legal(self, args: str) -> bool:
@@ -117,11 +127,23 @@ class CommandInterface:
             valid_heap = random(0, len(self.game))
             if len(self.game[valid_heap]) > 0:
                         valid_heap = True
-                        del(self.game[valid_heap])
-                        #TODO remove the rest of the heap
-                        return True
+
+        player = self.cmd_toplay
+        while len(self.game[valid_heap]) > 0:
+            top_of_heap = len(self.game[valid_heap]) - 1
+            if self.game[valid_heap][top_of_heap][0] == player:
+                score+= self.game[valid_heap][top_of_heap][1]
+                del(self.game[valid_heap][top_of_heap])
             else:
-                pass
+                score+= self.game[valid_heap][top_of_heap][1]
+                del(self.game[valid_heap][top_of_heap])
+                break
+
+        if player == "b":
+            self.black_score += score
+        else:
+            self.white_score += score
+        return True
 
     def cmd_score(self, args: str) -> bool:
 
