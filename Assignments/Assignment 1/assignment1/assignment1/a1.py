@@ -87,17 +87,24 @@ class CommandInterface:
         return not_yet()
     def cmd_legal(self, args: str) -> bool:
         heap = int(args)
+        if heap >= 0 & heap <= len(self.game):
 
-        if len(self.game[heap]) > 0:
-            print("yes")
-            return True
+            if len(self.game[heap]) > 0:
+                print("yes")
+                return True
+            else:
+                return False
+
         else:
             return False
 
     def cmd_genmove(self, args: str) -> bool:
         return not_yet()
     def cmd_score(self, args: str) -> bool:
-        return not_yet()
+
+        print(f"b {self.black_score} w {self.white_score} ")
+        return True
+    
     def cmd_winner(self, args: str) -> bool:
         return not_yet()
 #============================================================================
