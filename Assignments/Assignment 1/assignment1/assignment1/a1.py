@@ -79,16 +79,17 @@ class CommandInterface:
     def cmd_toplay(self, args: str) -> bool:
 
         if args == "b" or args == "w":
-            self.current_player = args
+            self.current_player = str(args)
             return True
         else:
             return False
 
     def cmd_play(self, args: str) -> bool:
         heap = int(args)
-        if heap >= 0 & heap <= len(self.game):
+        if heap >= 0 and heap <= len(self.game):
 
-            player = self.cmd_toplay
+            player = self.current_player
+            score = 0
             while len(self.game[heap]) > 0:
                 top_of_heap = len(self.game[heap]) - 1
                 if self.game[heap][top_of_heap][0] == player:
@@ -101,48 +102,57 @@ class CommandInterface:
 
             if player == "b":
                 self.black_score += score
+                self.cmd_toplay("w")
             else:
                 self.white_score += score
+                self.cmd_toplay("b")
 
             return True
         else:
             return False
+        
     def cmd_legal(self, args: str) -> bool:
         heap = int(args)
-        if heap >= 0 & heap <= len(self.game):
+        if heap >= 0 and heap <= len(self.game) - 1:
 
             if len(self.game[heap]) > 0:
                 print("yes")
                 return True
             else:
+                print("no")
                 return False
 
         else:
+            print("no")
             return False
 
     def cmd_genmove(self, args: str) -> bool:
 
         valid_heap = False
         while not valid_heap:
-            valid_heap = random(0, len(self.game))
+            heap = random.randint(0, len(self.game) - 1)
             if len(self.game[valid_heap]) > 0:
                         valid_heap = True
 
-        player = self.cmd_toplay
-        while len(self.game[valid_heap]) > 0:
-            top_of_heap = len(self.game[valid_heap]) - 1
-            if self.game[valid_heap][top_of_heap][0] == player:
-                score+= self.game[valid_heap][top_of_heap][1]
-                del(self.game[valid_heap][top_of_heap])
+        player = self.current_player
+        score = 0
+        while len(self.game[heap]) > 0:
+            top_of_heap = len(self.game[heap]) - 1
+
+            if self.game[heap][top_of_heap][0] == player:
+                score+= self.game[heap][top_of_heap][1]
+                del(self.game[heap][top_of_heap])
             else:
-                score+= self.game[valid_heap][top_of_heap][1]
-                del(self.game[valid_heap][top_of_heap])
+                score+= self.game[heap][top_of_heap][1]
+                del(self.game[heap][top_of_heap])
                 break
 
         if player == "b":
             self.black_score += score
+            self.cmd_toplay("w")
         else:
             self.white_score += score
+            self.cmd_toplay("b")
         return True
 
     def cmd_score(self, args: str) -> bool:
