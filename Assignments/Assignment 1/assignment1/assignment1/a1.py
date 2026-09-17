@@ -120,7 +120,7 @@ class CommandInterface:
                 return True
             else:
                 print("no")
-                return False
+                return True
 
         else:
             print("no")
@@ -131,8 +131,10 @@ class CommandInterface:
         valid_heap = False
         while not valid_heap:
             heap = random.randint(0, len(self.game) - 1)
-            if len(self.game[valid_heap]) > 0:
+            if len(self.game[heap]) > 0:
                         valid_heap = True
+
+        print(heap)
 
         player = self.current_player
         score = 0
@@ -161,7 +163,14 @@ class CommandInterface:
         return True
     
     def cmd_winner(self, args: str) -> bool:
-        return not_yet()
+
+        game_over = True
+        for heap in self.game:
+            if len(heap) != 0:
+                game_over = False
+
+                
+        return game_over
 #============================================================================
 # End of functions requiring implementation
 #============================================================================
