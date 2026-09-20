@@ -34,7 +34,7 @@ class CommandInterface:
         self.komi = 0.0
         self.game = []
         self.current_player = ""
-        self.black_score = 0.0
+        self.black_score = 0
         self.white_score = 0.0
 
 #============================================================================
@@ -52,12 +52,14 @@ class CommandInterface:
 
         self.komi = float(komi_string)
         self.white_score = self.komi
+        self.black_score = 0
 
         game = eval(game_string)
 
         if type(game) != list:
             return False
 
+        self.game = []
         for heap in game:
             self.game.append(list(heap))
 
@@ -86,7 +88,7 @@ class CommandInterface:
 
     def cmd_play(self, args: str) -> bool:
         heap = int(args)
-        if heap >= 0 and heap <= len(self.game):
+        if heap >= 0 and heap <= len(self.game) - 1:
 
             player = self.current_player
             score = 0
@@ -99,6 +101,9 @@ class CommandInterface:
                     score+= self.game[heap][top_of_heap][1]
                     del(self.game[heap][top_of_heap])
                     break
+            
+            if score == 0:
+                return False
 
             if player == "b":
                 self.black_score += score
@@ -124,15 +129,22 @@ class CommandInterface:
 
         else:
             print("no")
-            return False
+            return True
 
     def cmd_genmove(self, args: str) -> bool:
 
         valid_heap = False
-        while not valid_heap:
+
+        moves = []
+        for i in range(0, len(self.game) - 1):
+            moves.append(i)
+
+        while not valid_heap and len(moves) > 0:
             heap = random.randint(0, len(self.game) - 1)
             if len(self.game[heap]) > 0:
                         valid_heap = True
+            else: del(moves[i])
+
 
         print(heap)
 
@@ -169,7 +181,12 @@ class CommandInterface:
             if len(heap) != 0:
                 game_over = False
 
-                
+        if game_over == True:
+            if self.black_score - self.white_score > 0:
+                print("b")
+            else:
+                print("w")
+                                            
         return game_over
 #============================================================================
 # End of functions requiring implementation
