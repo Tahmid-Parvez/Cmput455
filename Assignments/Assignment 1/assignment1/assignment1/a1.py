@@ -50,6 +50,7 @@ class CommandInterface:
 
         komi_string, game_string = parts
 
+        self.white_score = 0
         self.komi = float(komi_string)
         self.white_score = self.komi
         self.black_score = 0

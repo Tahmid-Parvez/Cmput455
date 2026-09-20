@@ -1,0 +1,24 @@
+Script started on 2026-09-20 17:40:42-06:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="310" LINES="17"]
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 1/assignment1>tar -xvzf assignment1.tgz -C assignment_1_test
+assignment1/
+assignment1/assignment1-public-tests.txt
+assignment1/a1test.py
+assignment1/a1.py
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 1/assignment1>cd assignment_1_test/assignment1/
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 1/assignment1/assignment_1_test/assignment1>dir
+a1.py  a1test.py  assignment1-public-tests.txt
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 1/assignment1/assignment_1_test/assignment1>python3 a1test.py a1.py assignment1-public-tests.txt
+[34mSummary report:
+[0m66 tests performed
+[32m66 / 66 output statuses matched.
+[0m[32m66 / 66 command outputs matched.
+[0m[32m0 / 66 tests timed out.
+[0m[34mMarks report
+[0m66 / 66 marked tests passed.
+Public test mark: 1.00 / 1 mark (20.0% of the 5 marks for this assignment).
+
+Finished after 0.27 seconds.
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 1/assignment1/assignment_1_test/assignment1>exit
+exit
+
+Script done on 2026-09-20 17:41:36-06:00 [COMMAND_EXIT_CODE="0"]
