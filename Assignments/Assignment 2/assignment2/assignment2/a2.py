@@ -248,9 +248,6 @@ class CommandInterface:
         try:
             move, score = self.negamax(self.game, -2, 2)
         except TimeoutError:
-            move = None
-
-        if move is None:
             move = random.choice(moves)
 
         self.game.play(move)
