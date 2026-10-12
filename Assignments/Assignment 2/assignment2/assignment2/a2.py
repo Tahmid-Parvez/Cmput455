@@ -5,6 +5,7 @@
 
 import ast
 import random
+import time
 from sys import stderr
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -244,11 +245,17 @@ class CommandInterface:
             print_error("no legal moves")
             return False
         # you need to replace this random move by a move from your solver
+        try:
+            move, score = self.negamax(self.game, -2, 2)
+        except TimeoutError:
+            move = None
 
-        move, score = self.negamax(self.game, -2, 2)
+        if move is None:
+            move = random.choice(moves)
+
         self.game.play(move)
-
         print(move)
+
         return True
 
     def cmd_score(self, args: str) -> bool:
@@ -290,6 +297,9 @@ class CommandInterface:
     # Negamax version of alpha-beta
     def negamax(self, game, alpha, beta,):
 
+        if self.deadline is not None and time.monotonic() >= self.deadline:
+            raise TimeoutError
+        
         value = self.value(game)
         if value is not None:
             return None, value
@@ -307,7 +317,8 @@ class CommandInterface:
             child.score = game.score.copy()
             
             child.play(move)
-            move, score = -self.negamax(child, -beta, -alpha)
+            move, score = self.negamax(child, -beta, -alpha)
+            score = -score
 
             if score > best_score:
                 best_score = score
@@ -327,21 +338,32 @@ class CommandInterface:
             print(value)
             return True
 
-        move, value = self.negamax(self.game, -2, 2)
+        self.deadline = time.monotonic() + self.timelimit
+
+        try:
+            move, value = self.negamax(self.game, -2, 2)
+        except TimeoutError:
+            return False
+        finally:
+            self.deadline
 
         if value == 1:
-            winner = self.game.toplay
+            print(f"{self.game.toplay} {move}")
         elif value == -1:
-            winner = opponent(self.game.toplay)
+            print(opponent(self.game.toplay))
         else:
             print_error("draw")
             return False
-
-        print(winner)
+        
         return True
 
     def cmd_timelimit(self, args: str) -> bool:
-        return not_yet()
+
+        parts = args.split()
+        limit = int(parts[0])
+        self.timelimit = limit
+
+        return True
 #============================================================================
 # End of functions requiring implementation
 #============================================================================
