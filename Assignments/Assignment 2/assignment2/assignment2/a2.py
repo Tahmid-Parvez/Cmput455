@@ -307,7 +307,7 @@ class CommandInterface:
             child.score = game.score.copy()
             
             child.play(move)
-            score = -self.negamax(child, -beta, -alpha)
+            move, score = -self.negamax(child, -beta, -alpha)
 
             if score > best_score:
                 best_score = score
