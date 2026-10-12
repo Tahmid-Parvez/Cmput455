@@ -342,7 +342,7 @@ class CommandInterface:
         except TimeoutError:
             return False
         finally:
-            self.deadline
+            self.deadline = None
 
         if value == 1:
             print(f"{self.game.toplay} {move}")
