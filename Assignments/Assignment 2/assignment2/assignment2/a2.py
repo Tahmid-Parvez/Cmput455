@@ -292,7 +292,7 @@ class CommandInterface:
 
         value = self.value(game)
         if value is not None:
-            return value
+            return None, value
 
         best_score = -2
         best_move = game.legal_moves()[0]
