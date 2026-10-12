@@ -245,7 +245,7 @@ class CommandInterface:
             return False
         # you need to replace this random move by a move from your solver
 
-        move, score = self.negamax(self.game)
+        move, score = self.negamax(self.game, -2, 2)
         self.game.play(move)
 
         print(move)
@@ -286,7 +286,6 @@ class CommandInterface:
                 return 1
             else:
                 return -1
-
 
     # Negamax version of alpha-beta
     def negamax(self, game, alpha, beta,):
@@ -338,7 +337,6 @@ class CommandInterface:
             print_error("draw")
             return False
 
-        
         print(winner)
         return True
 
