@@ -270,8 +270,115 @@ class CommandInterface:
 #============================================================================
 # You need to implement the following methods.
 #============================================================================
+
+    # Return the winner of the game if game is done. Returns None otherwise
+    def value(self, game):
+        
+        if not game.game_over():
+            return None
+        else:
+            winner = game.winner()
+            if winner is None:
+                return 0
+            elif winner == game.toplay:
+                return 1
+            else:
+                return -1
+
+    # Get the score differential for a non-termnial node as a heruristic value
+    def heuristic_value(self, game):
+
+        d = game.score[game.toplay] - game.score[opponent(game.toplay)]
+
+        if d > 0:
+            return 1
+        elif d < 0:
+            return -1
+        else:
+            return 0
+
+    # Negamax version of alpha-beta
+    def negamax(self, game, depth, alpha, beta,):
+
+        value = self.value
+        if value is not None:
+            return value
+
+        if depth == 0:
+            return self.heuristic_value(game)
+
+        best = -2
+        for move in game.legal_moves():
+
+            child_heaps: list
+            for heap in game.heaps:
+                child_heaps.append(heap[:])
+
+            child = HeapGo(game.komi, child_heaps)
+            child.toplay = game.toplay
+            child.score = game.score.copy
+            
+            child.play(move)
+            score = -self.negamax(child, depth - 1, -beta, -alpha)
+
+            best = max(best, score)
+            alpha = max(alpha, best)
+
+            if alpha>= beta:
+                break
+
+        return best
+
+    # IDS on Negamax
+    def IDS(self, game):
+
+        moves = game.legal_moves()
+        if not moves:
+            raise ValueError("no moves")
+
+        best_move, best_value = moves[0], -2
+
+        max_depth = 1
+        for heap in game.heaps:
+            max_depth += len(heap)
+
+        for depth in range(1, max_depth):
+            depth_move, depth_score = best_move, -2
+
+            for move in moves:
+                for move in moves:
+                
+                    child_heaps: list
+                    for heap in game.heaps:
+                        child_heaps.append(heap[:])
+        
+                    child = HeapGo(game.komi, child_heaps)
+                    child.toplay = game.toplay
+                    child.score = game.score.copy
+
+                    child.play(move)
+                    score = -self.negamax(child, depth - 1, -2, 2)
+
+                    if score > depth_score:
+                        depth_move, depth_score = move, score
+
+                best_move, best_value = depth_move, depth_score
+                if best_value == 1:
+                    break
+
+        return best_move, best_value
+            
     def cmd_solve(self, args: str) -> bool:
-        return not_yet()
+
+        value = self.value(self.game)
+        if value is not None:
+            print(value)
+            return True
+
+        move, value = self.IDS(self.game)
+        print(value)
+
+        return True
 
     def cmd_timelimit(self, args: str) -> bool:
         return not_yet()
