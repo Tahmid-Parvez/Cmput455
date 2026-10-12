@@ -358,9 +358,12 @@ class CommandInterface:
 
         parts = args.split()
         limit = int(parts[0])
-        self.timelimit = limit
 
-        return True
+        if MIN_TIMELIMIT <= limit <= MAX_TIMELIMIT:
+            self.timelimit = limit
+            return True
+
+        return False
 #============================================================================
 # End of functions requiring implementation
 #============================================================================
