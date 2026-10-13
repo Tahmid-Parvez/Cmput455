@@ -1,0 +1,162 @@
+Script started on 2026-10-13 11:19:13-06:00 [TERM="xterm-256color" TTY="/dev/pts/13" COLUMNS="130" LINES="14"]
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2>tar -xvzf archive.tgz -C /path/to/target_directory[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Ktar -xvzf assignment2.tgz -C aw_[K[K[Kassignment2/assignment2/a2_submission[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[KC assignment2/assignment2/a2_submission
+assignment2/
+assignment2/assignment2/
+assignment2/assignment2/._assignment2-public-tests.txt
+assignment2/assignment2/a2_submission/
+assignment2/assignment2/a2test.py
+assignment2/assignment2/assignment2-public-tests.txt
+assignment2/assignment2/._a2.py
+assignment2/assignment2/a2.py
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2>dir assignment2
+assignment2
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2>c[Kdir
+assignment2  assignment2.tgz  typescript
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2>cd [K[K[Kdir
+assignment2  assignment2.tgz  typescript
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2>dd ad[K[K[K[K[Kcd assignment2
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2>dir
+assignment2
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2>cd assignment2/
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2>dir
+a2.py  a2_submission  a2test.py  assignment2-public-tests.txt
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2>cd a2_submission/
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2/a2_submission>clear
+[H[2J[3Jtparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2/a2_submission>dir
+assignment2
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2/a2_submission>cd assignment2/
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2/a2_submission/assignment2>dir
+assignment2
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2/a2_submission/assignment2>cd assignment2/
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2/a2_submission/assignment2/assignment2>dir
+a2.py  a2_submission  a2test.py  assignment2-public-tests.txt
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2/a2_submission/assignment2/assignment2>clear
+[H[2J[3Jtparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2/a2_submission/assignment2/assignment2>python3 a2test.py a2.py assignment2-public-tests.txt
+=== Test 15 ===
+Command: solve
+Expected:
+[32mw
+[0mReceived:
+[31m-[0m[31m1[0m
+
+[32mResulting status code is correct
+[0m
+This test will be marked.
+=== Test 53 ===
+Command: solve
+Expected output matching the following regular expression:
+[32m(b 2|b 3)$
+[0mReceived:
+[31m
+[0m
+Expected status code:
+[32m= 1
+[0mReceived status code:
+[32m=[0m[32m [0m[31m-[0m[31m1[0m
+
+This test will be marked.
+=== Test 55 ===
+Command: solve
+Expected:
+[32mw
+[0mReceived:
+
+
+Expected status code:
+[32m= 1
+[0mReceived status code:
+[32m=[0m[32m [0m[31m-[0m[31m1[0m
+
+This test will be marked.
+=== Test 57 ===
+Command: solve
+Expected:
+[32mb 4
+[0mReceived:
+
+
+Expected status code:
+[32m= 1
+[0mReceived status code:
+[32m=[0m[32m [0m[31m-[0m[31m1[0m
+
+This test will be marked.
+=== Test 59 ===
+Command: solve
+Expected:
+[32mw
+[0mReceived:
+
+
+Expected status code:
+[32m= 1
+[0mReceived status code:
+[32m=[0m[32m [0m[31m-[0m[31m1[0m
+
+This test will be marked.
+=== Test 66 ===
+Command: solve
+Expected output matching the following regular expression:
+[32m(b 0|b 4|b 5)$
+[0mReceived:
+[31m
+[0m
+Expected status code:
+[32m= 1
+[0mReceived status code:
+[32m=[0m[32m [0m[31m-[0m[31m1[0m
+
+This test will be marked.
+=== Test 68 ===
+Command: solve
+Expected:
+[32mw
+[0mReceived:
+
+
+Expected status code:
+[32m= 1
+[0mReceived status code:
+[32m=[0m[32m [0m[31m-[0m[31m1[0m
+
+This test will be marked.
+=== Test 70 ===
+Command: solve
+Expected:
+[32mb 0
+[0mReceived:
+
+
+Expected status code:
+[32m= 1
+[0mReceived status code:
+[32m=[0m[32m [0m[31m-[0m[31m1[0m
+
+This test will be marked.
+=== Test 72 ===
+Command: solve
+Expected:
+[32mw
+[0mReceived:
+
+
+Expected status code:
+[32m= 1
+[0mReceived status code:
+[32m=[0m[32m [0m[31m-[0m[31m1[0m
+
+This test will be marked.
+[34mSummary report:
+[0m80 tests performed
+[31m72 / 80 output statuses matched.
+[0m[31m71 / 80 command outputs matched.
+[0m[32m0 / 80 tests timed out.
+[0m[34mMarks report
+[0m71 / 80 marked tests passed.
+Public test mark: 0.88 / 1 mark (17.6% of the 5 marks for this assignment).
+
+Finished after 50.88 seconds.
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 2/assignment2/assignment2/a2_submission/assignment2/assignment2>exit
+exit
+
+Script done on 2026-10-13 11:22:53-06:00 [COMMAND_EXIT_CODE="0"]
