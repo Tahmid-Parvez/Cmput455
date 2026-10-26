@@ -512,9 +512,29 @@ class CommandInterface:
         print(move)
         return True
 
+    #============================================================================
+    # Randomly select a move from legal moves with equal probability 
+    # distribution, then continue to take random moves until the end of the
+    # game is reached.
+    #       
+    # Input: None
+    # Output: String, [bw], Winner of simulation
+    #============================================================================
     def cmd_simulate(self, args: str) -> bool:
-        return not_yet()
 
+        if self.game.game_over():
+            print_error("game is already over")
+            return False
+        
+        clone = self.game.copy()
+
+        while not clone.game_over():
+            move = random.choice(clone.legal_moves())
+            clone.play_move(move)
+
+        print(clone.winner())
+        return True
+    
     def cmd_numsimulations(self, args: str) -> bool:
         return not_yet()
 
