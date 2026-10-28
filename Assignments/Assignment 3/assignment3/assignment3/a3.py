@@ -377,6 +377,7 @@ class CommandInterface:
         self.solver = Solver()  # A2
         self.timelimit = DEFAULT_TIMELIMIT  # A2
         # you can add your own initialisation here
+        self.numsimulations = 10
         self.commands: CommandMap = {
             "help": self.cmd_help,
             "heapgo": self.cmd_heapgo,
@@ -505,11 +506,17 @@ class CommandInterface:
         if not moves:
             print_error("no legal moves")
             return False
-        # you need to replace this random move by a move from your
-        # simulation-based player
-        move = random.choice(moves)
-        self.game.play(move)
+        
+        stats = [-1] * len(self.game.heaps)
+        for move in moves:
+            stat = self.Monte_Carlo(move)
+            stats[move] = stat
+
+        move = stats.index(max(stats))
+
+        self.game.play_move(move)
         print(move)
+        
         return True
 
     #============================================================================
@@ -518,7 +525,8 @@ class CommandInterface:
     # game is reached.
     #       
     # Input: None
-    # Output: String, [bw], Winner of simulation
+    # Effect: Prints the winner
+    # Output: None
     #============================================================================
     def cmd_simulate(self, args: str) -> bool:
 
@@ -534,9 +542,26 @@ class CommandInterface:
 
         print(clone.winner())
         return True
-    
+
+     #============================================================================
+     # Changes the number of sumulations to use in Monte Carlo Simulation
+     #
+     # Input: String
+     # Effefct: Changes the self.numsimulations value
+     # Output: None
+    #=============================================================================
     def cmd_numsimulations(self, args: str) -> bool:
-        return not_yet()
+
+        try:
+            n = int(args)
+        except ValueError:
+            return False
+        
+        if 1<= n <= 100:
+            self.numsimulations = n
+            return True
+        else:
+            return False
 
     def cmd_policy(self, args: str) -> bool:
         return not_yet()
@@ -546,6 +571,22 @@ class CommandInterface:
 #============================================================================
 # End of functions requiring implementation
 #============================================================================
+
+    def Monte_Carlo(self, move):
+
+        wins = 0
+        for _ in range(self.numsimulations):
+            game_copy = self.game.copy()
+            game_copy.play_move(move)
+            while not game_copy.game_over():
+                simulation_move = random.choice(game_copy.legal_moves())
+                game_copy.play_move(simulation_move)
+            if self.game.toplay == game_copy.winner():
+                wins += 1
+
+        probability = wins/self.numsimulations
+
+        return probability
 
 #============================================================================
 # Command processing
