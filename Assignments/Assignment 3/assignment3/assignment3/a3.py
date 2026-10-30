@@ -378,6 +378,7 @@ class CommandInterface:
         self.timelimit = DEFAULT_TIMELIMIT  # A2
         # you can add your own initialisation here
         self.numsimulations = 10
+        self.policy = "random"
         self.commands: CommandMap = {
             "help": self.cmd_help,
             "heapgo": self.cmd_heapgo,
@@ -537,8 +538,13 @@ class CommandInterface:
         clone = self.game.copy()
 
         while not clone.game_over():
-            move = random.choice(clone.legal_moves())
-            clone.play_move(move)
+            if self.policy == "random":
+                move = random.choice(clone.legal_moves())
+                clone.play_move(move)
+            else:
+                weight_vector = self.Weight_Vector_data()
+                move = random.choices(clone.legal_moves, weights=weight_vector, k = 1)[0]
+                clone.play_move(move)
 
         print(clone.winner())
         return True
@@ -564,10 +570,21 @@ class CommandInterface:
             return False
 
     def cmd_policy(self, args: str) -> bool:
-        return not_yet()
+        if args == "random" or args == "probabilistic":
+            self.policy = args
+            return True
+
+        return False
 
     def cmd_policymoves(self, args: str) -> bool:
-        return not_yet()
+
+        weight_vector = self.Weight_Vector_data()
+
+        fstring = f""
+        for i in weight_vector:
+            if weight_vector[i] != 0:
+                fstring = fstring + f"{i} {round(weight_vector[i], 3)}"
+
 #============================================================================
 # End of functions requiring implementation
 #============================================================================
@@ -576,18 +593,44 @@ class CommandInterface:
 
         wins = 0
         for _ in range(self.numsimulations):
-            game_copy = self.game.copy()
-            game_copy.play_move(move)
-            while not game_copy.game_over():
-                simulation_move = random.choice(game_copy.legal_moves())
-                game_copy.play_move(simulation_move)
-            if self.game.toplay == game_copy.winner():
+
+            clone = self.game.copy()
+            clone.play_move(move)
+
+            while not clone.game_over():
+                if self.policy == "random":
+                    move = random.choice(clone.legal_moves())
+                    clone.play_move(move)
+                else:
+                    weight_vector = self.Weight_Vector_data()
+                    move = random.choices(clone.legal_moves, weights=weight_vector, k = 1)[0]
+                    clone.play_move(move)
+            if self.game.toplay == clone.winner():
                 wins += 1
 
         probability = wins/self.numsimulations
 
         return probability
 
+    def Weight_Vector_data(self):
+
+        player = self.game.toplay
+        score = self.game.score(player)
+
+        weight_vector = [0] * len(self.game.heaps)
+        for move in self.game.legal_moves:
+            self.game.play_move(move)
+            weight = self.game.score(player) - score
+            weight_vector[move] = weight
+            self.game.undo_move
+
+        total_weight = sum(weight_vector)
+
+        for i in len(weight_vector) - 1:
+            weight_vector[i] = weight_vector[i] / total_weight
+
+        return weight_vector
+            
 #============================================================================
 # Command processing
 #============================================================================
