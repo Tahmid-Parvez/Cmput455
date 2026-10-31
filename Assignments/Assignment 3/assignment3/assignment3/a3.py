@@ -542,8 +542,8 @@ class CommandInterface:
                 move = random.choice(clone.legal_moves())
                 clone.play_move(move)
             else:
-                weight_vector = self.Weight_Vector_data()
-                move = random.choices(clone.legal_moves, weights=weight_vector, k = 1)[0]
+                weight_vector = self.Weight_Vector_data(clone)
+                move = random.choices(clone.legal_moves(), weights=weight_vector, k = 1)[0]
                 clone.play_move(move)
 
         print(clone.winner())
@@ -578,12 +578,23 @@ class CommandInterface:
 
     def cmd_policymoves(self, args: str) -> bool:
 
-        weight_vector = self.Weight_Vector_data()
+        moves = self.game.legal_moves()
 
-        fstring = f""
-        for i in weight_vector:
-            if weight_vector[i] != 0:
-                fstring = fstring + f"{i} {round(weight_vector[i], 3)}"
+        if not moves:
+            return True
+        elif self.policy == "random":
+            probabilites = [1 / len(moves)] * len(moves)
+        else:
+            probabilites = self.Weight_Vector_data(self.game)
+
+        string_parts = []
+        for i in range(len(moves)):
+            string_parts.append(f"{moves[i]} {probabilites[i]:.3f}")
+
+        print(" ".join(string_parts))
+
+
+        return True 
 
 #============================================================================
 # End of functions requiring implementation
@@ -599,12 +610,12 @@ class CommandInterface:
 
             while not clone.game_over():
                 if self.policy == "random":
-                    move = random.choice(clone.legal_moves())
-                    clone.play_move(move)
+                    random_move = random.choice(clone.legal_moves())
+                    clone.play_move(random_move)
                 else:
-                    weight_vector = self.Weight_Vector_data()
-                    move = random.choices(clone.legal_moves, weights=weight_vector, k = 1)[0]
-                    clone.play_move(move)
+                    weight_vector = self.Weight_Vector_data(clone)
+                    probabilistic_move = random.choices(clone.legal_moves(), weights=weight_vector, k = 1)[0]
+                    clone.play_move(probabilistic_move)
             if self.game.toplay == clone.winner():
                 wins += 1
 
@@ -612,21 +623,17 @@ class CommandInterface:
 
         return probability
 
-    def Weight_Vector_data(self):
+    def Weight_Vector_data(self, game: HeapGo):
 
-        player = self.game.toplay
-        score = self.game.score(player)
-
-        weight_vector = [0] * len(self.game.heaps)
-        for move in self.game.legal_moves:
-            self.game.play_move(move)
-            weight = self.game.score(player) - score
-            weight_vector[move] = weight
-            self.game.undo_move
+        weight_vector = []
+        for move in game.legal_moves():
+            taken, gained = game.play_move(move)
+            weight_vector.append(gained)
+            game.undo_move(move, taken, gained)
 
         total_weight = sum(weight_vector)
 
-        for i in len(weight_vector) - 1:
+        for i in range(len(weight_vector)):
             weight_vector[i] = weight_vector[i] / total_weight
 
         return weight_vector
