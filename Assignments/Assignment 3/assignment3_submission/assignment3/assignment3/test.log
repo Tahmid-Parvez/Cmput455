@@ -1,0 +1,34 @@
+Script started on 2026-11-01 13:42:11-06:00 [TERM="xterm-256color" TTY="/dev/pts/6" COLUMNS="268" LINES="18"]
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 3>tar -xvzf assignment3_submission/[K -C assignment3_submission[1P[1P[1P[1P[1P[1P[1P[1P[1P[1P[1P[1P[1@3[1@.[1@t[1@g[1@z[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
+assignment3/
+assignment3/assignment3/
+assignment3/assignment3/assignment3-public-tests.txt
+assignment3/assignment3/a3test.py
+assignment3/assignment3/a3.py
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 3>clear
+[H[2J[3Jtparvez@ohaton:~/Cmput455/Assignments/Assignment 3>cd assignment3_submission/
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 3/assignment3_submission>dir
+assignment3
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 3/assignment3_submission>cd assignment3/
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 3/assignment3_submission/assignment3>clear
+[H[2J[3Jtparvez@ohaton:~/Cmput455/Assignments/Assignment 3/assignment3_submission/assignment3>dir
+assignment3
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 3/assignment3_submission/assignment3> cd assignment3/
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 3/assignment3_submission/assignment3/assignment3>dir
+a3.py  a3test.py  assignment3-public-tests.txt
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 3/assignment3_submission/assignment3/assignment3>clear
+[H[2J[3Jtparvez@ohaton:~/Cmput455/Assignments/Assignment 3/assignment3_submission/assignment3/assignment3>python3 a2test.py a2.py assignment2-public-tests.txt[C[C[C[C[C[C[C[C[C[C[C[1P-public-tests.txt3-public-tests.txt[1P[1@3[1P[1@3
+[34mSummary report:
+[0m161 tests performed
+[32m161 / 161 output statuses matched.
+[0m[32m161 / 161 command outputs matched.
+[0m[32m0 / 161 tests timed out.
+[0m[34mMarks report
+[0m59 / 59 marked tests passed.
+Public test mark: 1.00 / 1 mark (20.0% of the 5 marks for this assignment).
+
+Finished after 2.22 seconds.
+tparvez@ohaton:~/Cmput455/Assignments/Assignment 3/assignment3_submission/assignment3/assignment3>s[Kexit
+exit
+
+Script done on 2026-11-01 13:43:40-06:00 [COMMAND_EXIT_CODE="0"]
