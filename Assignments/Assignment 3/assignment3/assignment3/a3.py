@@ -532,8 +532,8 @@ class CommandInterface:
     def cmd_simulate(self, args: str) -> bool:
 
         if self.game.game_over():
-            print_error("game is already over")
-            return False
+            print(self.game.winner())
+            return True
         
         clone = self.game.copy()
 
@@ -626,15 +626,21 @@ class CommandInterface:
     def Weight_Vector_data(self, game: HeapGo):
 
         weight_vector = []
-        for move in game.legal_moves():
-            taken, gained = game.play_move(move)
-            weight_vector.append(gained)
-            game.undo_move(move, taken, gained)
-
-        total_weight = sum(weight_vector)
+        for heap in game.heaps:
+            if not heap:
+                continue
+            i = len(heap) - 1
+            w = 0
+            while i > -1 and heap[i][0] == game.toplay:
+                w += heap[i][1]
+                i -= 1
+            if i > -1:
+                w += heap[i][1]
+            weight_vector.append(w)
+        total = sum(weight_vector)
 
         for i in range(len(weight_vector)):
-            weight_vector[i] = weight_vector[i] / total_weight
+            weight_vector[i] = weight_vector[i] / total
 
         return weight_vector
             
